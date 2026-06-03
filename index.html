@@ -1,0 +1,2729 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Literary Club Portal</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="https://cdn.phototourl.com/free/2026-05-24-d10d2a5f-f517-4a2b-b674-cb4bfb9122d5.png">
+
+
+<style>
+
+/* =====================================================
+GLOBAL
+===================================================== */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+:root{
+--gold:#d4b26a;
+--dark:#07111f;
+--card:#0f1c2f;
+--light:#ffffff;
+--green:#2ecc71;
+--red:#e74c3c;
+--blue:#3498db;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,#02060d,#07111f,#0a1830);
+color:white;
+overflow-x:hidden;
+}
+
+/* =====================================================
+LOGIN
+===================================================== */
+
+#loginPage{
+width:100%;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:
+linear-gradient(rgba(0,0,0,0.78),rgba(0,0,0,0.85)),
+url('https://images.unsplash.com/photo-1455390582262-044cdead277a?q=80&w=1920') center/cover;
+position:fixed;
+top:0;
+left:0;
+z-index:99999;
+}
+
+.login-box{
+width:400px;
+max-width:92%;
+padding:40px;
+border-radius:28px;
+background:rgba(9,17,30,0.78);
+backdrop-filter:blur(18px);
+border:1px solid rgba(255,255,255,0.08);
+animation:fadeUp 1s ease;
+}
+
+.logo{
+width:120px;
+height:120px;
+border-radius:50%;
+overflow:hidden;
+margin:auto;
+margin-bottom:25px;
+border:3px solid var(--gold);
+}
+
+.logo img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.login-title{
+text-align:center;
+font-family:'Cinzel',serif;
+color:var(--gold);
+font-size:36px;
+margin-bottom:10px;
+}
+
+.login-sub{
+text-align:center;
+color:#ddd;
+margin-bottom:30px;
+}
+
+.input-box{
+margin-bottom:18px;
+}
+
+.input-box input{
+width:100%;
+padding:15px;
+border:none;
+outline:none;
+border-radius:14px;
+background:rgba(255,255,255,0.05);
+color:white;
+border:1px solid rgba(255,255,255,0.08);
+}
+
+.login-btn{
+width:100%;
+padding:15px;
+border:none;
+border-radius:14px;
+background:linear-gradient(135deg,var(--gold),#8a6420);
+font-weight:700;
+cursor:pointer;
+transition:.3s;
+}
+
+.login-btn:hover{
+transform:translateY(-3px);
+}
+
+/* =====================================================
+NAVBAR
+===================================================== */
+
+header{
+width:100%;
+position:fixed;
+top:0;
+background:rgba(4,10,18,0.82);
+backdrop-filter:blur(12px);
+z-index:999;
+}
+
+.navbar{
+width:92%;
+margin:auto;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:16px 0;
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:12px;
+}
+
+.brand img{
+width:58px;
+height:58px;
+border-radius:50%;
+border:2px solid var(--gold);
+}
+
+.brand h2{
+font-family:'Cinzel',serif;
+color:var(--gold);
+}
+
+.nav-links{
+display:flex;
+align-items:center;
+gap:25px;
+flex-wrap:wrap;
+}
+
+.nav-links a{
+color:white;
+text-decoration:none;
+position:relative;
+padding-bottom:5px;
+transition:.3s;
+}
+
+.nav-links a::after{
+content:'';
+position:absolute;
+left:0;
+bottom:0;
+width:0%;
+height:2px;
+background:var(--gold);
+transition:.4s;
+}
+
+.nav-links a:hover::after{
+width:100%;
+}
+
+.logout-btn{
+padding:10px 18px;
+border:none;
+border-radius:12px;
+background:var(--gold);
+font-weight:600;
+cursor:pointer;
+transition:.3s;
+}
+
+.logout-btn:hover{
+transform:translateY(-2px);
+}
+
+/* =====================================================
+SECTIONS
+===================================================== */
+
+section{
+padding:110px 8%;
+}
+
+.section-title{
+text-align:center;
+margin-bottom:55px;
+}
+
+.section-title h2{
+font-size:42px;
+font-family:'Cinzel',serif;
+color:var(--gold);
+}
+
+/* =====================================================
+HERO
+===================================================== */
+
+.hero{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+background:
+linear-gradient(rgba(0,0,0,0.75),rgba(0,0,0,0.82)),
+url('https://images.unsplash.com/photo-1516979187457-637abb4f9353?q=80&w=1920') center/cover;
+}
+
+.hero-content{
+max-width:900px;
+}
+
+.hero-content h1{
+font-family:'Cinzel',serif;
+font-size:72px;
+line-height:1.2;
+}
+
+.hero-content h1 span{
+color:var(--gold);
+}
+
+.hero-content p{
+margin-top:28px;
+line-height:2;
+color:#ddd;
+}
+
+/* =====================================================
+CARDS
+===================================================== */
+
+.cards,
+.event-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:28px;
+}
+
+.card,
+.event-card{
+background:rgba(255,255,255,0.05);
+border:1px solid rgba(255,255,255,0.08);
+border-radius:24px;
+overflow:hidden;
+transition:.4s;
+backdrop-filter:blur(10px);
+}
+
+.card:hover,
+.event-card:hover{
+transform:translateY(-8px);
+box-shadow:0 10px 30px rgba(0,0,0,0.35);
+}
+
+.card{
+padding:30px;
+}
+
+.card h3{
+color:var(--gold);
+margin-bottom:20px;
+}
+
+.card ul{
+list-style:none;
+}
+
+.card ul li{
+padding:12px 0;
+border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.tick{
+color:#27ae60;
+font-weight:700;
+margin-left:6px;
+}
+
+.event-img{
+height:220px;
+background-size:cover;
+background-position:center;
+}
+
+.event-content{
+padding:25px;
+}
+
+.event-content h3{
+color:var(--gold);
+margin-bottom:12px;
+}
+
+.progress-bar{
+width:100%;
+height:12px;
+background:#1f2e44;
+border-radius:20px;
+overflow:hidden;
+margin-top:20px;
+}
+
+.progress-fill{
+height:100%;
+background:linear-gradient(90deg,#2ecc71,#27ae60);
+width:0%;
+}
+
+.action-btn{
+margin-top:18px;
+padding:10px 15px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+font-weight:600;
+margin-right:10px;
+transition:.3s;
+}
+
+.edit-btn{
+background:var(--gold);
+}
+
+.delete-btn{
+background:var(--red);
+color:white;
+}
+
+.done-btn{
+background:var(--green);
+color:white;
+}
+
+/* =====================================================
+MESSAGES
+===================================================== */
+
+.message-box{
+background:rgba(255,255,255,0.05);
+padding:22px;
+border-radius:20px;
+margin-bottom:18px;
+border-left:4px solid var(--gold);
+cursor:pointer;
+}
+
+.notification{
+position:relative;
+cursor:pointer;
+font-size:24px;
+}
+
+.notification-count{
+position:absolute;
+top:-8px;
+right:-10px;
+background:red;
+width:22px;
+height:22px;
+border-radius:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:12px;
+}
+
+/* =====================================================
+ADMIN
+===================================================== */
+
+#adminFloating{
+position:fixed;
+right:25px;
+bottom:25px;
+z-index:9999;
+display:none;
+}
+
+.admin-main-btn{
+width:72px;
+height:72px;
+border:none;
+border-radius:50%;
+font-size:28px;
+cursor:pointer;
+background:linear-gradient(135deg,var(--gold),#8b641e);
+transition:.4s;
+}
+
+.admin-main-btn:hover{
+transform:rotate(90deg) scale(1.06);
+}
+
+.admin-menu{
+position:absolute;
+bottom:90px;
+right:0;
+width:280px;
+background:#0b1727;
+padding:22px;
+border-radius:22px;
+display:none;
+}
+
+.admin-menu button{
+width:100%;
+margin-bottom:12px;
+padding:14px;
+border:none;
+border-radius:14px;
+background:rgba(255,255,255,0.06);
+color:white;
+cursor:pointer;
+transition:.3s;
+}
+
+.admin-menu button:hover{
+background:rgba(255,255,255,0.12);
+}
+
+/* =====================================================
+MODAL
+===================================================== */
+
+.modal{
+width:100%;
+height:100vh;
+position:fixed;
+top:0;
+left:0;
+background:rgba(0,0,0,0.75);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:999999;
+padding:20px;
+}
+
+.modal-box{
+width:100%;
+max-width:650px;
+background:#091423;
+padding:35px;
+border-radius:28px;
+max-height:90vh;
+overflow-y:auto;
+}
+
+.modal-box h2{
+margin-bottom:25px;
+color:var(--gold);
+}
+
+.modal-box input,
+.modal-box textarea,
+.modal-box select{
+width:100%;
+padding:14px;
+border:none;
+outline:none;
+border-radius:12px;
+margin-bottom:18px;
+background:rgba(255,255,255,0.05);
+color:white;
+}
+
+.modal-box textarea{
+height:140px;
+resize:none;
+}
+
+.modal-buttons{
+display:flex;
+gap:15px;
+}
+
+.modal-buttons button{
+flex:1;
+padding:14px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+font-weight:600;
+}
+
+.save-btn{
+background:var(--gold);
+}
+
+.close-btn{
+background:#2c3e50;
+color:white;
+}
+
+/* =====================================================
+FOOTER
+===================================================== */
+
+footer{
+text-align:center;
+padding:30px;
+background:#03070d;
+color:#ccc;
+}
+
+/* =====================================================
+RESPONSIVE
+===================================================== */
+
+@media(max-width:800px){
+
+.hero-content h1{
+font-size:48px;
+}
+
+/* CORRECTION: Removed flex-direction: column which was forcing the vertical wrap */
+
+}
+
+@media(max-width:600px){
+
+.hero-content h1{
+font-size:36px;
+}
+
+.section-title h2{
+font-size:34px;
+}
+
+}
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+.log-line{
+padding:12px 16px;
+margin-bottom:10px;
+background:rgba(255,255,255,0.04);
+border-radius:12px;
+font-size:14px;
+display:flex;
+justify-content:space-between;
+gap:15px;
+flex-wrap:wrap;
+border-left:3px solid #d4b26a;
+}
+
+.log-line span{
+color:#d4b26a;
+font-weight:600;
+}
+
+/* =========================================================
+   RESPONSIVE NAVBAR
+========================================================= */
+
+.menu-toggle{
+display:none;
+font-size:32px;
+cursor:pointer;
+color:white;
+margin-left:auto;
+}
+
+@media(max-width:900px){
+
+/* CORRECTION: Explicitly force the navbar layout to align objects inline */
+.navbar {
+display:flex !important;
+flex-direction:row !important;
+justify-content:space-between !important;
+align-items:center !important;
+}
+
+.nav-links{
+position:absolute;
+top:85px;
+right:20px;
+background:rgba(5,10,18,0.96);
+flex-direction:column;
+width:240px;
+padding:25px;
+border-radius:18px;
+display:none;
+box-shadow:0 15px 35px rgba(0,0,0,0.45);
+animation:menuFade .3s ease;
+}
+
+.nav-links.active{
+display:flex;
+}
+
+/* CORRECTION: Clean up layout properties to maintain vertical centering alignment on modern viewport states */
+.menu-toggle{
+display:block !important;
+margin-left:auto !important;
+line-height:1 !important;
+padding-left:15px;
+}
+
+.nav-links a,
+.nav-links button{
+width:100%;
+text-align:left;
+}
+
+.hero-content h1{
+font-size:42px;
+line-height:1.3;
+}
+
+.hero-content p{
+font-size:15px;
+line-height:1.9;
+}
+
+.cards,
+.event-container{
+grid-template-columns:1fr;
+}
+
+.modal-box{
+width:95%;
+padding:25px;
+}
+
+.admin-menu{
+width:220px;
+right:-10px;
+}
+
+.section-title h2{
+font-size:34px;
+}
+
+}
+
+@media(max-width:600px){
+
+.hero{
+padding:140px 7% 80px;
+}
+
+.hero-content h1{
+font-size:34px;
+}
+
+.brand h2{
+font-size:20px;
+}
+
+.brand img{
+width:48px;
+height:48px;
+}
+
+.login-box{
+padding:35px 25px;
+}
+
+.card,
+.event-card{
+border-radius:20px;
+}
+
+.event-img{
+height:200px;
+}
+
+.completed-badge{
+width:38px;
+height:38px;
+font-size:18px;
+}
+
+}
+
+/* =========================================================
+   NAVBAR HOVER EFFECTS
+========================================================= */
+
+.nav-links a{
+position:relative;
+padding-bottom:5px;
+transition:.3s;
+}
+
+.nav-links a::after{
+content:'';
+position:absolute;
+left:0;
+bottom:0;
+width:0%;
+height:2px;
+background:var(--gold);
+transition:.35s ease;
+}
+
+.nav-links a:hover::after{
+width:100%;
+}
+
+.nav-links a:hover{
+color:var(--gold);
+}
+
+.admin-main-btn:hover,
+.logout-btn:hover,
+.login-btn:hover{
+transform:translateY(-3px) scale(1.03);
+box-shadow:0 10px 25px rgba(212,178,106,.35);
+transition:.35s;
+}
+
+/* =========================================================
+   MENU ANIMATION
+========================================================= */
+
+@keyframes menuFade{
+from{
+opacity:0;
+transform:translateY(-15px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.verified-badge{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+width:20px;
+height:20px;
+margin-left:6px;
+border-radius:50%;
+background:#1d9bf0;
+color:#fff;
+font-size:12px;
+font-weight:900;
+line-height:1;
+vertical-align:middle;
+box-shadow:0 0 10px rgba(29,155,240,.45);
+}
+</style>
+
+
+
+</head>
+
+<body>
+
+<!-- LOGIN -->
+
+<div id="loginPage">
+
+<div class="login-box">
+
+<div class="logo">
+<img src="https://cdn.phototourl.com/free/2026-05-24-d10d2a5f-f517-4a2b-b674-cb4bfb9122d5.png">
+</div>
+
+<h1 class="login-title">
+Literary Club
+</h1>
+
+<p class="login-sub">
+Official Cloud Portal
+</p>
+
+<div class="input-box">
+<input type="text" id="username" placeholder="Username">
+</div>
+
+<div class="input-box">
+<input type="password" id="password" placeholder="Password">
+</div>
+
+<button class="login-btn" onclick="login()">
+Enter Portal
+</button>
+
+</div>
+
+</div>
+
+<!-- MAIN -->
+
+<div id="mainWebsite" style="display:none;">
+
+<header>
+
+<div class="navbar">
+
+<div class="brand">
+
+<img src="https://cdn.phototourl.com/free/2026-05-24-d10d2a5f-f517-4a2b-b674-cb4bfb9122d5.png">
+
+<h2>Literary Club</h2>
+
+</div>
+<div class="menu-toggle"
+onclick="toggleMobileMenu()">
+☰
+</div>
+<div class="nav-links">
+
+<a href="#home">Home</a>
+<a href="#members">Members</a>
+<a href="#events">Events</a>
+<a href="#messages">Messages</a>
+
+<div class="notification" onclick="openInbox()">
+🔔
+<div class="notification-count" id="notifyCount">0</div>
+</div>
+
+<button class="logout-btn" onclick="logout()">
+Logout
+</button>
+
+</div>
+
+</div>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+<div class="hero-content">
+
+<h1>
+Where <span>Words</span> Become Eternal
+</h1>
+
+<p>
+In a world where emotions often remain unheard, our Literary Club stands as a sanctuary for literature, expression, poetry, and timeless imagination.<br> Your Emotions finds its true shelter
+</p>
+
+</div>
+
+</section>
+
+<!-- MEMBERS -->
+
+<section id="members">
+
+<div class="section-title">
+<h2>Club Members</h2>
+</div>
+
+<div class="cards" id="memberCards"></div>
+
+</section>
+
+<!-- EVENTS -->
+
+<section id="events">
+
+<div class="section-title">
+<h2>Events & Progress</h2>
+</div>
+
+<div class="event-container" id="eventContainer"></div>
+
+</section>
+
+<!-- MESSAGES -->
+
+<section id="messages">
+
+<div class="section-title">
+<h2>Club Messages</h2>
+</div>
+
+<div id="messageContainer"></div>
+
+</section>
+
+<footer>
+© 2026 Literary Club Portal
+</footer>
+
+</div>
+
+<!-- ADMIN -->
+<!-- ADMIN MESSAGE LOG -->
+
+<div id="adminMessageSection"
+style="
+margin-top:40px;
+display:none;
+">
+
+<button
+onclick="toggleMessageLog()"
+class="action-btn edit-btn"
+style="
+margin-bottom:20px;
+width:100%;
+">
+
+View Message Activity Log
+
+</button>
+
+<div id="adminMessageLog"
+style="display:none;">
+
+<div id="messageLogContainer"></div>
+
+</div>
+
+</div>
+<!--check it-->
+
+<div id="adminFloating">
+
+<button class="admin-main-btn" onclick="toggleAdminMenu()">
+⚙
+</button>
+
+<div class="admin-menu" id="adminMenu">
+    <button onclick="openCredentialManager()">
+Change Login Credentials
+</button>
+
+<button onclick="openMemberEditor()">
+Manage Members
+</button>
+
+<button onclick="openEventEditor()">
+Add Event
+</button>
+
+<button onclick="openMessageEditor()">
+Send Message
+</button>
+
+<button onclick="openArchive()">
+Archived Events
+</button>
+
+</div>
+
+</div>
+
+<!-- MODAL -->
+
+<div class="modal" id="modal" onclick="outsideClose(event)">
+
+<div class="modal-box" id="modalBox">
+
+<h2 id="modalTitle"></h2>
+
+<div id="modalBody"></div>
+
+</div>
+
+</div>
+
+
+<!-- =====================================================
+FIREBASE + COMPLETE PORTAL SCRIPT
+DELETE YOUR OLD JS AND PASTE THIS ENTIRE CODE
+===================================================== -->
+
+
+<script type="module">
+
+/* =====================================================
+FIREBASE IMPORTS
+===================================================== */
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+getFirestore,
+doc,
+setDoc,
+getDoc
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* =====================================================
+FIREBASE CONFIG
+===================================================== */
+
+const firebaseConfig = {
+
+apiKey: "AIzaSyDk2RM_mNdRmNL84sL-zyF7MzhRlzsl27M",
+authDomain: "literary-club-portal.firebaseapp.com",
+projectId: "literary-club-portal",
+storageBucket: "literary-club-portal.firebasestorage.app",
+messagingSenderId: "333561585242",
+appId: "1:333561585242:web:02e8e8f6b24b197caa8263",
+measurementId: "G-9WER2ZR22Q"
+
+};
+
+const app = initializeApp(firebaseConfig);
+
+const db = getFirestore(app);
+
+/* =====================================================
+LOADING SCREEN
+===================================================== */
+
+const loading=document.createElement("div");
+
+loading.id="loadingScreen";
+
+loading.innerHTML=`
+
+<div style="
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:25px;
+">
+
+<div style="
+width:70px;
+height:70px;
+border:6px solid rgba(255,255,255,0.08);
+border-top:6px solid #d4b26a;
+border-radius:50%;
+animation:spin 1s linear infinite;
+"></div>
+
+<h2 style="
+color:white;
+font-family:serif;
+letter-spacing:1px;
+font-weight:400;
+">
+Connecting To Cloud Portal...
+</h2>
+
+</div>
+
+`;
+
+loading.style=`
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:#0b0f1a;
+z-index:999999;
+display:flex;
+justify-content:center;
+align-items:center;
+`;
+
+document.body.appendChild(loading);
+
+const style=document.createElement("style");
+
+style.innerHTML=`
+
+@keyframes spin{
+0%{transform:rotate(0deg);}
+100%{transform:rotate(360deg);}
+}
+
+`;
+
+document.head.appendChild(style);
+
+function showLoading(){
+loading.style.display="flex";
+}
+
+function hideLoading(){
+loading.style.display="none";
+}
+
+/* =====================================================
+USERS
+===================================================== */
+
+const defaultUsers={
+
+admin:{
+username:"admin",
+password:"literaryhead",
+role:"admin",
+name:"Head Coordinator"
+},
+
+committee1:{
+username:"committee1",
+password:"club1",
+role:"committee",
+name:"Akshat Singh"
+},
+
+committee2:{
+username:"committee2",
+password:"club2",
+role:"committee",
+name:"Akshata Ranjan"
+},
+
+committee3:{
+username:"committee3",
+password:"club3",
+role:"committee",
+name:"Ayush Bharti"
+},
+
+committee4:{
+username:"committee4",
+password:"club4",
+role:"committee",
+name:"Aliya Rachael"
+},
+
+committee5:{
+username:"member5",
+password:"club5",
+role:"committee",
+name:"Ahaan"
+},
+
+committee6:{
+username:"member6",
+password:"club6",
+role:"committee",
+name:"Vaishnavi"
+},
+
+member1:{
+username:"member1",
+password:"view1",
+role:"viewer",
+name:"Viewer"
+}
+
+};
+
+let users=
+JSON.parse(localStorage.getItem("users"))
+|| defaultUsers;
+
+let currentUser=null;
+let currentRole=null;
+
+/* =====================================================
+DATA
+===================================================== */
+
+let members=
+JSON.parse(localStorage.getItem("members"))
+|| [
+
+{
+title:"Coordinators",
+members:[
+"Mrs. Iram Hasin",
+"Mr. Aditya Kumar Ojha"
+]
+},
+
+{
+title:"Committee Members",
+members:[
+"President - Akshat Singh",
+"Vice-president - Akshata Ranjan",
+"Secretary - Ayush Bharti",
+"Secretary - Aliya Rachael",
+"Event-coordinator - Ahaan",
+"Event-coordinator - Aditya Ansh",
+"Event-coordinator - G.R. Vaishnavi",
+"Event-coordinator - Shreya Singh",
+"Club member - Mukund Kumar",
+"Club member - Vaibhavi Singh",
+"Club member - Aditya Singh",
+"Club member - Tarit Kumar Gope"
+]
+}
+
+];
+
+let events=
+JSON.parse(localStorage.getItem("events"))
+|| [];
+
+let archives=
+JSON.parse(localStorage.getItem("archives"))
+|| [];
+
+let messages=
+JSON.parse(localStorage.getItem("messages"))
+|| [];
+
+/* =====================================================
+SAVE LOCAL
+===================================================== */
+
+function saveLocal(){
+
+localStorage.setItem(
+"users",
+JSON.stringify(users)
+);
+
+localStorage.setItem(
+"members",
+JSON.stringify(members)
+);
+
+localStorage.setItem(
+"events",
+JSON.stringify(events)
+);
+
+localStorage.setItem(
+"archives",
+JSON.stringify(archives)
+);
+
+localStorage.setItem(
+"messages",
+JSON.stringify(messages)
+);
+
+}
+
+/* =====================================================
+SAVE CLOUD
+===================================================== */
+
+async function saveCloudData(){
+
+try{
+
+showLoading();
+
+await setDoc(
+doc(db,"portal","main"),
+{
+users,
+members,
+events,
+archives,
+messages
+}
+);
+
+saveLocal();
+
+hideLoading();
+
+}catch(error){
+
+hideLoading();
+
+console.log(error);
+
+alert("Cloud Save Failed");
+
+}
+
+}
+
+/* =====================================================
+LOAD CLOUD
+===================================================== */
+
+async function loadCloudData(){
+
+try{
+
+showLoading();
+
+const ref=doc(db,"portal","main");
+
+const snap=await getDoc(ref);
+
+if(snap.exists()){
+
+const data=snap.data();
+
+users=data.users || users;
+members=data.members || members;
+events=data.events || events;
+archives=data.archives || archives;
+messages=data.messages || messages;
+
+saveLocal();
+
+}
+
+hideLoading();
+
+}catch(error){
+
+hideLoading();
+
+console.log(error);
+
+}
+
+}
+
+/* =====================================================
+LOGIN
+===================================================== */
+
+window.login=async function(){
+
+let u=document.getElementById("username").value;
+
+let p=document.getElementById("password").value;
+
+await loadCloudData();
+
+let foundUser=null;
+
+Object.keys(users).forEach(key=>{
+
+if(
+users[key].username===u
+&&
+users[key].password===p
+){
+
+foundUser=key;
+
+}
+
+});
+
+if(foundUser){
+
+currentUser=foundUser;
+
+currentRole=users[foundUser].role;
+
+localStorage.setItem(
+"currentUser",
+foundUser
+);
+
+document.getElementById(
+"loginPage"
+).style.display="none";
+
+document.getElementById(
+"mainWebsite"
+).style.display="block";
+
+if(currentRole!=="viewer"){
+
+document.getElementById(
+"adminFloating"
+).style.display="block";
+
+}
+
+renderMembers();
+renderEvents();
+renderMessages();
+addHistoryButton();
+
+}else{
+
+alert("Invalid Credentials");
+
+}
+
+}
+
+/* =====================================================
+AUTO LOGIN
+===================================================== */
+
+window.onload=async function(){
+
+await loadCloudData();
+
+let user=
+localStorage.getItem("currentUser");
+
+if(user){
+
+currentUser=user;
+
+if(users[user]){
+
+currentRole=users[user].role;
+
+}else{
+
+localStorage.clear();
+location.reload();
+
+}
+
+document.getElementById(
+"loginPage"
+).style.display="none";
+
+document.getElementById(
+"mainWebsite"
+).style.display="block";
+
+if(currentRole!=="viewer"){
+
+document.getElementById(
+"adminFloating"
+).style.display="block";
+
+}
+
+renderMembers();
+renderEvents();
+renderMessages();
+addHistoryButton();
+
+}
+
+hideLoading();
+
+}
+
+/* =====================================================
+LOGOUT
+===================================================== */
+
+window.logout=function(){
+
+localStorage.removeItem(
+"currentUser"
+);
+
+location.reload();
+
+}
+
+/* =====================================================
+MODAL
+===================================================== */
+
+window.openModal=function(title,body){
+
+document.getElementById(
+"modalTitle"
+).innerHTML=title;
+
+document.getElementById(
+"modalBody"
+).innerHTML=body;
+
+document.getElementById(
+"modal"
+).style.display="flex";
+
+}
+
+window.closeModal=function(){
+
+document.getElementById(
+"modal"
+).style.display="none";
+
+}
+
+window.outsideClose=function(e){
+
+if(e.target.id==="modal"){
+
+closeModal();
+
+}
+
+}
+
+/* =====================================================
+MENUS
+===================================================== */
+
+window.toggleAdminMenu=function(){
+
+let menu=
+document.getElementById(
+"adminMenu"
+);
+
+menu.style.display=
+menu.style.display==="block"
+? "none"
+: "block";
+
+}
+
+window.toggleMobileMenu=function(){
+
+document.querySelector(
+".nav-links"
+).classList.toggle("active");
+
+}
+
+window.closeMobileMenu=function(){
+
+document.querySelector(
+".nav-links"
+).classList.remove("active");
+
+}
+
+/* =====================================================
+AUTO CLOSE MENUS
+===================================================== */
+
+document.addEventListener("click",function(e){
+
+const nav=
+document.querySelector(".nav-links");
+
+const toggle=
+document.querySelector(".menu-toggle");
+
+if(nav && toggle){
+
+if(
+!nav.contains(e.target)
+&&
+!toggle.contains(e.target)
+){
+
+nav.classList.remove("active");
+
+}
+
+}
+
+const adminMenu=
+document.getElementById("adminMenu");
+
+const adminBtn=
+document.getElementById("adminFloating");
+
+if(adminMenu && adminBtn){
+
+if(
+!adminMenu.contains(e.target)
+&&
+!adminBtn.contains(e.target)
+){
+
+adminMenu.style.display="none";
+
+}
+
+}
+
+});
+
+/* =====================================================
+RENDER MEMBERS
+===================================================== */
+
+window.renderMembers=function(){
+
+let container=
+document.getElementById(
+"memberCards"
+);
+
+if(!container) return;
+
+container.innerHTML="";
+
+members.forEach((section,secIndex)=>{
+
+let list="";
+
+section.members.forEach((member,memIndex)=>{
+
+let controls="";
+
+if(currentRole!=="viewer"){
+
+controls=`
+
+<span style="float:right;display:flex;gap:10px;">
+
+<span style="
+cursor:pointer;
+color:#d4b26a;
+"
+onclick="editMember(${secIndex},${memIndex})">
+✎
+</span>
+
+<span style="
+cursor:pointer;
+color:red;
+"
+onclick="deleteMember(${secIndex},${memIndex})">
+✖
+</span>
+
+</span>
+
+`;
+
+}
+
+let displayName = member;
+
+if(
+section.title === "Coordinators"
+){
+displayName =
+`${member}
+<span class="verified-badge">✓</span>`;
+}
+
+list+=`
+
+<li>
+
+${displayName}
+
+${controls}
+
+</li>
+
+`;
+
+});
+
+let buttons="";
+
+if(currentRole!=="viewer"){
+
+buttons=`
+
+<div style="
+margin-top:20px;
+display:flex;
+gap:10px;
+">
+
+<button class="action-btn edit-btn"
+onclick="addToSection(${secIndex})">
+Add Name
+</button>
+
+<button class="action-btn delete-btn"
+onclick="deleteSection(${secIndex})">
+Delete
+</button>
+
+</div>
+
+`;
+
+}
+
+container.innerHTML+=`
+
+<div class="card">
+
+<h3>${section.title}</h3>
+
+<ul>
+${list}
+</ul>
+
+${buttons}
+
+</div>
+
+`;
+
+});
+
+}
+
+/* =====================================================
+RENDER EVENTS
+===================================================== */
+
+window.renderEvents=function(){
+
+let container=
+document.getElementById(
+"eventContainer"
+);
+
+if(!container) return;
+
+container.innerHTML="";
+
+events.forEach((event,index)=>{
+
+let total=event.steps.length;
+
+let done=
+event.steps.filter(x=>x.done).length;
+
+let percent=
+total===0
+? 0
+: (done/total)*100;
+
+let controls="";
+
+if(currentRole!=="viewer"){
+
+controls=`
+
+<button class="action-btn edit-btn"
+onclick="manageProgress(${index})">
+Manage Progress
+</button>
+
+<button class="action-btn done-btn"
+onclick="archiveEvent(${index})">
+Archive
+</button>
+
+`;
+
+}
+
+container.innerHTML+=`
+
+<div class="event-card">
+
+<div class="event-img"
+style="
+background-image:url('${event.img}')
+">
+</div>
+
+<div class="event-content">
+
+<h3>${event.title}</h3>
+
+<p>${event.desc}</p>
+
+<div class="progress-bar">
+
+<div class="progress-fill"
+style="width:${percent}%;"></div>
+
+</div>
+
+<p style="margin-top:10px;">
+
+${done}/${total}
+Tasks Completed
+
+</p>
+
+${controls}
+
+</div>
+
+</div>
+
+`;
+
+});
+
+}
+
+/* =====================================================
+RENDER MESSAGES
+===================================================== */
+
+window.renderMessages=function(){
+
+let container=
+document.getElementById(
+"messageContainer"
+);
+
+if(!container) return;
+
+container.innerHTML="";
+
+let filtered=
+messages.filter(msg=>
+msg.to==="all"
+||
+msg.to===currentUser
+);
+
+let notify=
+document.getElementById(
+"notifyCount"
+);
+
+if(notify){
+
+notify.innerHTML=
+filtered.length;
+
+}
+
+filtered.forEach((msg,index)=>{
+
+container.innerHTML+=`
+
+<div class="message-box"
+oncontextmenu="
+deleteMessage(event,${index})
+">
+
+<h3>${msg.title}</h3>
+
+<p style="margin-top:10px;">
+${msg.message}
+</p>
+
+<p style="
+margin-top:15px;
+color:#bbb;
+font-size:14px;
+">
+
+From : ${msg.from}
+
+</p>
+
+</div>
+
+`;
+
+});
+
+}
+
+/* =====================================================
+EDITOR OPENERS
+===================================================== */
+
+window.openMemberEditor=function(){
+
+openModal(
+
+"Manage Members",
+
+`
+
+<input type="text"
+id="sectionName"
+placeholder="Section Name">
+
+<input type="text"
+id="memberName"
+placeholder="Member Name">
+
+<div class="modal-buttons">
+
+<button class="save-btn"
+onclick="saveMember()">
+Save
+</button>
+
+<button class="close-btn"
+onclick="closeModal()">
+Close
+</button>
+
+</div>
+
+`
+
+);
+
+}
+
+window.saveMember=async function(){
+
+let section=
+document.getElementById(
+"sectionName"
+).value;
+
+let member=
+document.getElementById(
+"memberName"
+).value;
+
+if(!section || !member){
+
+alert("Fill all fields");
+
+return;
+
+}
+
+let found=
+members.find(x=>x.title===section);
+
+if(found){
+
+found.members.push(member);
+
+}else{
+
+members.push({
+
+title:section,
+members:[member]
+
+});
+
+}
+
+renderMembers();
+
+await saveCloudData();
+
+closeModal();
+
+}
+
+window.openEventEditor=function(){
+
+openModal(
+
+"Add Event",
+
+`
+
+<input type="text"
+id="eventTitle"
+placeholder="Event Title">
+
+<textarea id="eventDesc"
+placeholder="Event Description"></textarea>
+
+<input type="text"
+id="eventImg"
+placeholder="Event Image URL">
+
+<div class="modal-buttons">
+
+<button class="save-btn"
+onclick="saveEvent()">
+Save Event
+</button>
+
+<button class="close-btn"
+onclick="closeModal()">
+Close
+</button>
+
+</div>
+
+`
+
+);
+
+}
+
+/* =====================================================
+MEMBER FUNCTIONS
+===================================================== */
+
+window.addToSection=async function(index){
+
+let name=prompt("Enter Name");
+
+if(name){
+
+members[index].members.push(name);
+
+renderMembers();
+
+await saveCloudData();
+
+}
+
+}
+
+window.editMember=async function(sec,mem){
+
+let val=prompt(
+"Edit Member",
+members[sec].members[mem]
+);
+
+if(val){
+
+members[sec].members[mem]=val;
+
+renderMembers();
+
+await saveCloudData();
+
+}
+
+}
+
+window.deleteMember=async function(sec,mem){
+
+if(confirm("Delete member?")){
+
+members[sec].members.splice(mem,1);
+
+renderMembers();
+
+await saveCloudData();
+
+}
+
+}
+
+window.deleteSection=async function(index){
+
+if(confirm("Delete section?")){
+
+members.splice(index,1);
+
+renderMembers();
+
+await saveCloudData();
+
+}
+
+}
+
+/* =====================================================
+EVENTS
+===================================================== */
+
+window.saveEvent=async function(){
+
+events.push({
+
+title:
+document.getElementById(
+"eventTitle"
+).value,
+
+desc:
+document.getElementById(
+"eventDesc"
+).value,
+
+img:
+document.getElementById(
+"eventImg"
+).value,
+
+steps:[]
+
+});
+
+renderEvents();
+
+await saveCloudData();
+
+closeModal();
+
+}
+
+window.manageProgress=function(index){
+
+let event=events[index];
+
+let html="";
+
+event.steps.forEach((step,i)=>{
+
+html+=`
+
+<div style="margin-bottom:15px;">
+
+<input type="checkbox"
+${step.done ? "checked" : ""}
+onclick="toggleStep(${index},${i})">
+
+${step.name}
+
+</div>
+
+`;
+
+});
+
+html+=`
+
+<input type="text"
+id="newStep"
+placeholder="Add New Step">
+
+<div class="modal-buttons">
+
+<button class="save-btn"
+onclick="addStep(${index})">
+Add Step
+</button>
+
+<button class="close-btn"
+onclick="closeModal()">
+Close
+</button>
+
+</div>
+
+`;
+
+openModal(
+"Manage Event Progress",
+html
+);
+
+}
+
+window.addStep=async function(index){
+
+let val=
+document.getElementById(
+"newStep"
+).value;
+
+if(val){
+
+events[index].steps.push({
+name:val,
+done:false
+});
+
+manageProgress(index);
+
+renderEvents();
+
+await saveCloudData();
+
+}
+
+}
+
+window.toggleStep=async function(eventIndex,stepIndex){
+
+events[eventIndex]
+.steps[stepIndex]
+.done=
+!events[eventIndex]
+.steps[stepIndex]
+.done;
+
+manageProgress(eventIndex);
+
+renderEvents();
+
+await saveCloudData();
+
+}
+
+window.archiveEvent=async function(index){
+
+archives.push(events[index]);
+
+events.splice(index,1);
+
+renderEvents();
+
+await saveCloudData();
+
+}
+
+window.restoreArchive=async function(index){
+
+events.push(archives[index]);
+
+archives.splice(index,1);
+
+renderEvents();
+
+await saveCloudData();
+
+openArchive();
+
+}
+
+window.deleteArchive=async function(index){
+
+archives.splice(index,1);
+
+await saveCloudData();
+
+openArchive();
+
+}
+
+/* =====================================================
+ARCHIVE
+===================================================== */
+
+window.openArchive=function(){
+
+let html="";
+
+archives.forEach((event,index)=>{
+
+html+=`
+
+<div class="message-box">
+
+<h3>${event.title}</h3>
+
+<p style="margin-top:10px;">
+${event.desc}
+</p>
+
+<div style="
+margin-top:20px;
+display:flex;
+gap:10px;
+">
+
+<button class="action-btn done-btn"
+onclick="restoreArchive(${index})">
+Restore
+</button>
+
+<button class="action-btn delete-btn"
+onclick="deleteArchive(${index})">
+Delete
+</button>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+openModal(
+"Archived Events",
+html
+);
+
+}
+
+/* =====================================================
+MESSAGES
+===================================================== */
+
+window.openMessageEditor=function(){
+
+openModal(
+
+"Send Message",
+
+`
+
+<input type="text"
+id="msgTitle"
+placeholder="Message Title">
+
+<textarea id="msgBody"
+placeholder="Write Message"></textarea>
+
+<select id="msgTo">
+
+<option value="all">
+All Committee Members
+</option>
+
+<option value="committee1">
+Akshat Singh
+</option>
+
+<option value="committee2">
+Akshata Ranjan
+</option>
+
+<option value="committee3">
+Ayush Bharti
+</option>
+
+
+</select>
+
+<div class="modal-buttons">
+
+<button class="save-btn"
+onclick="sendMessage()">
+Send
+</button>
+
+<button class="close-btn"
+onclick="closeModal()">
+Close
+</button>
+
+</div>
+
+`
+
+);
+
+}
+
+window.sendMessage=async function(){
+
+let now=new Date();
+
+let time=
+now.toLocaleDateString()
++
+" | "
++
+now.toLocaleTimeString();
+
+messages.unshift({
+
+title:
+document.getElementById(
+"msgTitle"
+).value,
+
+message:
+document.getElementById(
+"msgBody"
+).value,
+
+to:
+document.getElementById(
+"msgTo"
+).value,
+
+from:
+users[currentUser].name,
+
+time:time
+
+});
+
+renderMessages();
+
+await saveCloudData();
+
+closeModal();
+
+}
+
+window.deleteMessage=async function(e,index){
+
+e.preventDefault();
+
+if(currentRole==="viewer")
+return;
+
+if(confirm(
+"Delete this message permanently?"
+)){
+
+messages.splice(index,1);
+
+renderMessages();
+
+await saveCloudData();
+
+}
+
+}
+
+/* =====================================================
+MESSAGE HISTORY
+===================================================== */
+
+window.openMessageHistory=function(){
+
+if(currentUser!=="admin"){
+
+alert(
+"Only Head Coordinator Can Access This"
+);
+
+return;
+
+}
+
+let html=`
+
+<div style="
+max-height:70vh;
+overflow-y:auto;
+padding-right:10px;
+">
+
+`;
+
+if(messages.length===0){
+
+html+=`
+
+<p style="
+color:#bbb;
+text-align:center;
+padding:30px;
+">
+No Message History Available
+</p>
+
+`;
+
+}
+
+messages.forEach((msg,index)=>{
+
+let receiver=
+msg.to==="all"
+? "All Committee Members"
+:
+users[msg.to]
+? users[msg.to].name
+: msg.to;
+
+html+=`
+
+<div style="
+background:rgba(255,255,255,0.04);
+border:1px solid rgba(255,255,255,0.08);
+padding:18px;
+border-radius:16px;
+margin-bottom:18px;
+backdrop-filter:blur(10px);
+">
+
+<div style="
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:12px;
+">
+
+<div style="
+font-size:15px;
+font-weight:600;
+color:#d4b26a;
+">
+
+${msg.from}
+→
+${receiver}
+
+</div>
+
+<div style="
+font-size:12px;
+color:#999;
+">
+
+${msg.time || "Recently"}
+
+</div>
+
+</div>
+
+<div style="
+font-size:18px;
+font-weight:600;
+margin-bottom:10px;
+color:white;
+">
+
+${msg.title}
+
+</div>
+
+<div style="
+color:#d6d6d6;
+line-height:1.7;
+font-size:15px;
+">
+
+${msg.message}
+
+</div>
+
+</div>
+
+`;
+
+});
+
+html+=`</div>`;
+
+html+=`
+
+<div class="modal-buttons">
+
+<button class="close-btn"
+onclick="closeModal()">
+
+Close
+
+</button>
+
+</div>
+
+`;
+
+openModal(
+"Message History Logs",
+html
+);
+
+}
+
+window.addHistoryButton=function(){
+
+if(currentUser!=="admin") return;
+
+const menu=
+document.getElementById("adminMenu");
+
+if(!menu) return;
+
+if(
+document.getElementById("historyBtn")
+) return;
+
+menu.innerHTML+=`
+
+<button
+id="historyBtn"
+class="action-btn edit-btn"
+style="
+width:100%;
+margin-top:10px;
+"
+onclick="openMessageHistory()">
+
+Message History
+
+</button>
+
+`;
+
+}
+
+/* =====================================================
+CREDENTIALS
+===================================================== */
+
+window.openCredentialManager=function(){
+
+let options="";
+
+Object.keys(users).forEach(key=>{
+
+options+=`
+
+<option value="${key}">
+${users[key].name}
+</option>
+
+`;
+
+});
+
+openModal(
+
+"Manage Login Credentials",
+
+`
+
+<select id="credentialUser">
+
+${options}
+
+</select>
+
+<input type="text"
+id="newUsername"
+placeholder="New Username">
+
+<input type="password"
+id="newPassword"
+placeholder="New Password">
+
+<div class="modal-buttons">
+
+<button class="save-btn"
+onclick="saveCredentials()">
+Save Changes
+</button>
+
+<button class="close-btn"
+onclick="closeModal()">
+Close
+</button>
+
+</div>
+
+`
+
+);
+
+}
+
+window.saveCredentials=async function(){
+
+let selected=
+document.getElementById(
+"credentialUser"
+).value;
+
+let newUsername=
+document.getElementById(
+"newUsername"
+).value;
+
+let newPassword=
+document.getElementById(
+"newPassword"
+).value;
+
+if(!newUsername || !newPassword){
+
+alert("Fill all fields");
+
+return;
+
+}
+
+users[selected].username=
+newUsername;
+
+users[selected].password=
+newPassword;
+
+await saveCloudData();
+
+closeModal();
+
+alert(
+"Credentials Updated Successfully"
+);
+
+}
+
+/* =====================================================
+OPEN INBOX
+===================================================== */
+
+window.openInbox=function(){
+
+document.getElementById(
+"messages"
+).scrollIntoView({
+behavior:"smooth"
+});
+
+}
+
+/* =====================================================
+END
+===================================================== */
+
+</script>
+</body>
+</html>
+<h6 style ="color: grey;">ayushbharti.official123@gmail.com</h6>
